@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- MediaPipe Hands — lets us track your hand using the camera -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+
+  <title>Fruit Ninja</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="https://static.wixstatic.com/media/91df06_20bfd91c87ae4dbda1c7ff104680f58a%7Emv2_d_1500_1500_s_2.jpg/v1/fill/w_32%2Ch_32%2Clg_1%2Cusm_0.66_1.00_0.01/91df06_20bfd91c87ae4dbda1c7ff104680f58a%7Emv2_d_1500_1500_s_2.jpg">
+</head>
+<body>
+
+
+  <h1>Fruit Ninja</h1>
+  <p class="subtitle">Slice fruit with your index finger</p>
+
+  <div id="hud">
+    <div id="score-label">Score: 0</div>
+    <div id="lives-label">❤️❤️❤️</div>
+  </div>
+
+  <div id="canvas-wrap">
+    <video id="input-video" playsinline></video>
+    <canvas id="output-canvas" width="640" height="480"></canvas>
+
+    <div class="overlay" id="start-overlay">
+      <div class="overlay-title">🍉🍊🍎</div>
+      <div class="overlay-title">Fruit Ninja</div>
+      <button class="btn" onclick="start_game()">▶ Start Game</button>
+    </div>
+
+    <div class="overlay hidden" id="gameover-overlay">
+      <div class="overlay-title" style="color:#ff4444">GAME OVER</div>
+      <div class="final-score" id="final-score-text">Score: 0</div>
+      <button class="btn" onclick="restart_game()">🔄 Play Again</button>
+    </div>
+  </div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
